@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Paradox EA Control Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <section id="loginPage" class="page active login-page">
+        <div class="login-card glass">
+          <p class="brand-chip">PARADOX EA</p>
+          <h1>Secure Dashboard Access</h1>
+          <p class="muted">Monitor and control all Forex Expert Advisors in one place.</p>
+          <form id="loginForm" class="login-form">
+            <label>
+              Email
+              <input type="email" value="trader@paradox.app" required />
+            </label>
+            <label>
+              Password
+              <input type="password" value="••••••••" required />
+            </label>
+            <button type="submit" class="btn primary">Sign in</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="mainShell" class="page shell-page">
+        <aside class="sidebar glass">
+          <div>
+            <h2 class="logo">⚡ Paradox</h2>
+            <p class="muted">EA Management Cloud</p>
+          </div>
+          <nav id="sidebarNav" class="menu">
+            <button class="menu-item active" data-page="dashboard">📊 Dashboard</button>
+            <button class="menu-item" data-page="instances">🤖 EA Instances</button>
+            <button class="menu-item" data-page="license">🔐 License</button>
+            <button class="menu-item" data-page="settings">⚙️ Settings</button>
+            <button class="menu-item admin-only" data-page="admin">🛡️ Admin Panel</button>
+          </nav>
+          <div class="status-panel">
+            <span class="status-dot online"></span>
+            <p>All services operational</p>
+          </div>
+        </aside>
+
+        <main class="content">
+          <header class="topbar glass">
+            <div>
+              <h1 id="pageTitle">Dashboard Overview</h1>
+              <p class="muted">Sunday, March 29, 2026 • Live data stream</p>
+            </div>
+            <div class="topbar-actions">
+              <button class="icon-btn">🔔</button>
+              <button class="icon-btn">🟢</button>
+              <div class="user-pill">
+                <span class="avatar">AT</span>
+                <div>
+                  <strong>Alex Trader</strong>
+                  <p class="muted">Admin</p>
+                </div>
+              </div>
+            </div>
+          </header>
+
+          <section id="dashboard" class="view active">
+            <div class="grid metrics-grid">
+              <article class="metric-card glass">
+                <h3>Total Balance</h3>
+                <p>$248,450.00</p>
+                <small class="up">+2.3% this week</small>
+              </article>
+              <article class="metric-card glass">
+                <h3>Total Equity</h3>
+                <p>$255,880.00</p>
+                <small class="up">+4.9% MTD</small>
+              </article>
+              <article class="metric-card glass">
+                <h3>Profit Today</h3>
+                <p>$3,285.33</p>
+                <small class="up">+1.22%</small>
+              </article>
+              <article class="metric-card glass">
+                <h3>Drawdown %</h3>
+                <p>5.8%</p>
+                <small class="warn">Within safe threshold</small>
+              </article>
+            </div>
+
+            <div class="grid two-col">
+              <article class="panel glass">
+                <div class="panel-head">
+                  <h2>Equity Growth</h2>
+                  <span class="badge active">Live</span>
+                </div>
+                <svg viewBox="0 0 600 220" class="line-chart" aria-label="equity chart">
+                  <defs>
+                    <linearGradient id="lineGlow" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#46f3da" stop-opacity="0.9" />
+                      <stop offset="100%" stop-color="#46f3da" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <polyline
+                    points="0,180 80,155 160,160 240,120 320,110 400,95 480,65 560,35 600,50"
+                    fill="none"
+                    stroke="#46f3da"
+                    stroke-width="4"
+                  />
+                  <polygon
+                    points="0,220 0,180 80,155 160,160 240,120 320,110 400,95 480,65 560,35 600,50 600,220"
+                    fill="url(#lineGlow)"
+                  />
+                </svg>
+              </article>
+
+              <article class="panel glass">
+                <div class="panel-head">
+                  <h2>Active EAs</h2>
+                  <button class="btn ghost" data-page-link="instances">View all</button>
+                </div>
+                <table>
+                  <thead>
+                    <tr><th>EA Name</th><th>Account</th><th>Status</th><th>P/L Today</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>MARTI_V1</td><td>903214</td><td><span class="badge active">Active</span></td><td class="up">+$730</td></tr>
+                    <tr><td>TREND_X</td><td>903701</td><td><span class="badge warning">Warning</span></td><td class="up">+$212</td></tr>
+                    <tr><td>BREAKOUT_H4</td><td>903744</td><td><span class="badge error">Error</span></td><td class="down">-$95</td></tr>
+                  </tbody>
+                </table>
+              </article>
+            </div>
+          </section>
+
+          <section id="instances" class="view">
+            <article class="panel glass">
+              <div class="panel-head">
+                <h2>EA Instances</h2>
+                <button class="btn primary">+ Add Instance</button>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>EA Name</th>
+                    <th>Account Number</th>
+                    <th>Status</th>
+                    <th>Profit Today</th>
+                    <th>Drawdown %</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="clickable" data-page-link="detail">
+                    <td>MARTI_V1</td><td>903214</td><td><span class="badge active">Active</span></td><td class="up">+$730</td><td>4.2%</td>
+                  </tr>
+                  <tr class="clickable" data-page-link="detail">
+                    <td>EMA_SCALPER</td><td>903287</td><td><span class="badge warning">Warning</span></td><td class="down">-$55</td><td>8.8%</td>
+                  </tr>
+                  <tr class="clickable" data-page-link="detail">
+                    <td>BREAKOUT_H4</td><td>903744</td><td><span class="badge error">Error</span></td><td class="down">-$95</td><td>12.4%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </section>
+
+          <section id="detail" class="view">
+            <article class="panel glass">
+              <div class="panel-head">
+                <h2>EA Detail: MARTI_V1 • #903214</h2>
+                <span class="badge active">Running</span>
+              </div>
+              <div class="tabs">
+                <button class="tab active" data-tab="monitoring">Monitoring</button>
+                <button class="tab" data-tab="control">Control</button>
+                <button class="tab" data-tab="logs">Logs / Signal</button>
+              </div>
+
+              <div id="tab-monitoring" class="tab-content active">
+                <div class="grid two-col">
+                  <div>
+                    <h3>Equity Performance</h3>
+                    <svg viewBox="0 0 600 220" class="line-chart">
+                      <polyline points="0,180 80,145 160,150 240,130 320,120 400,110 480,88 560,70 600,62" fill="none" stroke="#37a2ff" stroke-width="4" />
+                    </svg>
+                  </div>
+                  <div class="floating-pnl glass">
+                    <h3>Floating P/L</h3>
+                    <p class="up">+$428.17</p>
+                    <small>5 open trades</small>
+                  </div>
+                </div>
+                <h3>Open Trades</h3>
+                <table>
+                  <thead><tr><th>Symbol</th><th>Lot</th><th>Entry Price</th><th>Profit</th></tr></thead>
+                  <tbody>
+                    <tr><td>EURUSD</td><td>0.30</td><td>1.08440</td><td class="up">+$120</td></tr>
+                    <tr><td>GBPUSD</td><td>0.20</td><td>1.26890</td><td class="up">+$92</td></tr>
+                    <tr><td>USDJPY</td><td>0.25</td><td>151.280</td><td class="down">-$24</td></tr>
+                  </tbody>
+                </table>
+                <h3>Trade History</h3>
+                <p class="muted">Last 24h: 18 trades closed, 72% win rate.</p>
+              </div>
+
+              <div id="tab-control" class="tab-content">
+                <div class="form-grid">
+                  <label>Lot Size <input type="number" value="0.30" /></label>
+                  <label>Risk % <input type="number" value="2" /></label>
+                  <label>Max Trades <input type="number" value="10" /></label>
+                  <label>Stop Loss (pips) <input type="number" value="30" /></label>
+                  <label>Take Profit (pips) <input type="number" value="45" /></label>
+                </div>
+                <div class="toggle-row">
+                  <span>EA ON / OFF</span>
+                  <label class="switch">
+                    <input type="checkbox" checked />
+                    <span></span>
+                  </label>
+                </div>
+                <button class="btn primary">Save Configuration</button>
+              </div>
+
+              <div id="tab-logs" class="tab-content">
+                <h3>Signal Timeline</h3>
+                <ul class="timeline">
+                  <li><span>09:31</span><p><strong>EMA</strong> crossover confirmed • BUY EURUSD • Executed</p></li>
+                  <li><span>10:02</span><p><strong>Breakout</strong> H1 range break • BUY GBPUSD • Executed</p></li>
+                  <li><span>11:16</span><p><strong>Martingale step</strong> level 2 • USDJPY • Waiting</p></li>
+                  <li><span>12:40</span><p>Risk control triggered • Max spread exceeded • Paused</p></li>
+                </ul>
+              </div>
+            </article>
+          </section>
+
+          <section id="license" class="view">
+            <article class="panel glass narrow">
+              <h2>License Center</h2>
+              <label>License Key<input type="text" value="PXD-MARTI-2D4X-Q8L9" /></label>
+              <div class="grid license-grid">
+                <div><small>Status</small><p><span class="badge active">Active</span></p></div>
+                <div><small>Expiry Date</small><p>December 31, 2026</p></div>
+                <div><small>EA Group</small><p>MARTI_V1</p></div>
+              </div>
+              <button class="btn primary">Validate License</button>
+            </article>
+          </section>
+
+          <section id="settings" class="view">
+            <article class="panel glass narrow">
+              <h2>Profile & Settings</h2>
+              <div class="form-grid">
+                <label>Full Name<input type="text" value="Alex Trader" /></label>
+                <label>Email<input type="email" value="trader@paradox.app" /></label>
+                <label>New Password<input type="password" placeholder="Enter new password" /></label>
+              </div>
+              <div class="toggle-row">
+                <span>Telegram Notifications (future)</span>
+                <label class="switch">
+                  <input type="checkbox" />
+                  <span></span>
+                </label>
+              </div>
+              <button class="btn primary">Update Profile</button>
+            </article>
+          </section>
+
+          <section id="admin" class="view">
+            <div class="grid admin-grid">
+              <article class="panel glass">
+                <h2>Upload EA</h2>
+                <label>EA File<input type="file" /></label>
+                <label>EA Name<input type="text" value="MARTI_V2" /></label>
+                <label>Group<input type="text" value="MARTI_GROUP" /></label>
+                <button class="btn primary">Upload .ex4 / .ex5</button>
+              </article>
+
+              <article class="panel glass">
+                <h2>Generate License</h2>
+                <label>User<select><option>alex@paradox.app</option><option>client@paradox.app</option></select></label>
+                <label>EA<select><option>MARTI_V1</option><option>BREAKOUT_H4</option></select></label>
+                <label>Expiry Date<input type="date" value="2026-12-31" /></label>
+                <label>Max Account<input type="number" value="3" /></label>
+                <button class="btn primary">Create License</button>
+              </article>
+
+              <article class="panel glass full">
+                <h2>User Management</h2>
+                <table>
+                  <thead><tr><th>User</th><th>Role</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>alex@paradox.app</td><td>admin</td><td><span class="badge active">active</span></td></tr>
+                    <tr><td>client@paradox.app</td><td>user</td><td><span class="badge warning">active</span></td></tr>
+                    <tr><td>suspended@paradox.app</td><td>user</td><td><span class="badge error">banned</span></td></tr>
+                  </tbody>
+                </table>
+              </article>
+
+              <article class="panel glass full">
+                <h2>Global Monitoring</h2>
+                <table>
+                  <thead><tr><th>Account</th><th>EA</th><th>Activity</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td>903214</td><td>MARTI_V1</td><td>Opened BUY EURUSD</td><td><span class="badge active">Active</span></td></tr>
+                    <tr><td>903744</td><td>BREAKOUT_H4</td><td>Spread too high</td><td><span class="badge warning">Warning</span></td></tr>
+                    <tr><td>903701</td><td>TREND_X</td><td>Terminal disconnected</td><td><span class="badge error">Error</span></td></tr>
+                  </tbody>
+                </table>
+              </article>
+            </div>
+          </section>
+        </main>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
